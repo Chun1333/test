@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="An interactive first lesson on arranging two different objects in a row.">
+  <title>Two Things in a Row | Chun Academy</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b14;--panel:#101725;--panel2:#151e30;--line:#2a374c;--muted:#9caec6;--white:#f2f7ff;--mint:#61edbb;--violet:#a89cff;--gold:#f8ce7b;--gap:18px}
+    *{box-sizing:border-box}
+    html{min-height:100%}
+    body{margin:0;min-height:100vh;color:var(--white);background:radial-gradient(ellipse 90% 55% at 50% -20%,#213357 0%,transparent 70%),var(--bg);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    button{font:inherit}
+    button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+    .wrap{width:min(920px,calc(100% - 36px));margin:0 auto;padding:38px 0 58px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+    .brand{font-size:13px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:#c3d1ec}
+    .brand b{color:var(--mint)}
+    .top-pill{border:1px solid var(--line);padding:9px 13px;border-radius:100px;color:var(--muted);font-size:12px;letter-spacing:.08em;font-weight:700}
+    .eyebrow{font-size:12px;letter-spacing:.22em;font-weight:800;color:var(--mint);text-transform:uppercase;margin-bottom:15px}
+    h1{font-size:clamp(36px,6.8vw,66px);line-height:1.08;letter-spacing:-.052em;margin:0 0 19px;max-width:810px}
+    h1 .glow{color:var(--mint)}
+    .intro{color:var(--muted);font-size:clamp(16px,2.5vw,20px);line-height:1.55;margin:0;max-width:680px}
+    .workshop{margin-top:36px;background:linear-gradient(160deg,rgba(23,34,54,.96),rgba(13,20,34,.98));border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,36px);box-shadow:0 16px 80px #0005}
+    .workshop-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+    .small-head{font-size:12px;text-transform:uppercase;letter-spacing:.17em;color:var(--muted);font-weight:800}
+    .counter{font-size:13px;font-weight:800;color:var(--mint);border:1px solid #35675e;padding:8px 14px;background:#14332f;border-radius:99px}
+    .stage{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+    .spot{height:clamp(206px,29vw,266px);border:1.5px dashed #40506b;background:linear-gradient(180deg,#141f34,#0f1727);border-radius:22px;display:flex;justify-content:space-between;align-items:center;flex-direction:column;padding:17px 9px 15px}
+    .spot-title{font-size:12px;color:#a8b8d0;font-weight:800;letter-spacing:.17em}
+    .spot-num{font-size:13px;font-weight:800;color:#7d90ac;background:#213047;border:1px solid #2e415d;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+    .object{position:absolute;left:0;top:48px;width:calc((100% - var(--gap))/2);height:clamp(120px,18vw,170px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:20px;cursor:pointer;border:1px solid #466d72;background:linear-gradient(155deg,#23494b,#163038);box-shadow:0 10px 30px #0004;transition:transform 640ms cubic-bezier(.24,.88,.23,1),box-shadow 180ms,border-color 180ms;z-index:2}
+    .object:hover{border-color:var(--mint);box-shadow:0 10px 32px #3bbf991a}
+    .object.bunny{left:calc((100% - var(--gap))/2 + var(--gap));background:linear-gradient(155deg,#41365c,#292844);border-color:#645783}
+    .object.bunny:hover{border-color:var(--violet)}
+    .face{font-size:clamp(46px,8vw,77px);line-height:1.1;filter:drop-shadow(0 7px 6px #0002)}
+    .name{font-weight:800;font-size:clamp(13px,2.4vw,16px);letter-spacing:.02em}
+    .stage.swapped .bear{transform:translateX(calc(100% + var(--gap)))}
+    .stage.swapped .bunny{transform:translateX(calc(-100% - var(--gap)))}
+    .tap-hint{text-align:center;font-size:13px;color:var(--muted);margin-top:15px}
+    .notice{border:1px solid #384a66;background:#19243b;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px 17px;border-radius:15px;margin:24px 0 20px;color:#e1eaf9;font-weight:650;line-height:1.45}
+    .notice.positive{background:#15372f;border-color:#356f5f;color:#b9ffdf}
+    .notice.caution{background:#3a2b20;border-color:#846744;color:#ffe2aa}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .btn{border:0;cursor:pointer;border-radius:14px;min-height:54px;padding:13px 24px;font-weight:850;letter-spacing:-.015em;transition:transform 160ms,background 160ms}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:scale(.98)}
+    .btn-primary{background:var(--mint);color:#063026;box-shadow:0 9px 24px #2bcf9828}
+    .btn-primary:hover{background:#86fbd0}
+    .btn-secondary{background:#27364e;color:#fff;border:1px solid #3b4e6b}
+    .btn-secondary:hover{background:#314561}
+    .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin:37px 0 14px}
+    h2{font-size:20px;letter-spacing:-.02em;margin:0}
+    .section-caption{color:var(--muted);font-size:13px}
+    .discoveries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .discovery{border-radius:19px;border:1px solid #2b3b53;background:#101725;min-height:155px;padding:17px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+    .discovery.filled{border-color:#4c8677;background:linear-gradient(160deg,#17342e,#152332);animation:pop .32s ease both}
+    .discovery-label{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:800;text-transform:uppercase}
+    .mini-row{display:flex;align-items:center;justify-content:center;gap:9px}
+    .mini-card{min-width:58px;padding:10px 8px;background:#21344a;border-radius:12px;font-size:34px;border:1px solid #3b536d}
+    .empty-icon{font-size:34px;color:#6e829d;font-weight:300;letter-spacing:8px}
+    .proof{display:none;text-align:center;margin-top:24px;border:1px solid #3c806c;border-radius:18px;background:#16382f;padding:22px 14px;animation:pop .4s ease both}
+    .proof.show{display:block}
+    .proof strong{font-size:clamp(27px,5vw,42px);letter-spacing:-.035em;color:var(--mint)}
+    .proof p{color:#c9fbe7;margin:9px 0 0;font-size:16px}
+    .bottom{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .reset{background:none;border:0;color:#b1c3dd;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 0;font-size:13px}
+    .takeaway{font-size:13px;color:#a0b2c8}
+    footer{text-align:center;margin-top:37px;color:#768ba8;font-size:12px;letter-spacing:.06em}
+    @keyframes pop{from{opacity:.45;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(max-width:520px){.wrap{width:min(100% - 24px,920px);padding-top:24px}header{margin-bottom:31px}.workshop{border-radius:20px}.spot{height:210px}.object{top:47px;height:127px}.name{font-size:13px}.btn{width:100%}.mini-card{font-size:29px;min-width:43px}.discovery{min-height:138px;padding:10px}.intro{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">CHUN <b>ACADEMY</b></div>
+      <div class="top-pill">PRIMARY MATHS OLYMPIAD · PERMUTATIONS</div>
+    </header>
+    <div class="eyebrow">Level 1 · Discover</div>
+    <h1>Find <span class="glow">both ways</span> to put 2 things in a row.</h1>
+    <p class="intro">Bear and Bunny want to stand side by side. Can you find <strong>every different order</strong> they can make?</p>
+    <section class="workshop" aria-label="Interactive arrangement activity">
+      <div class="workshop-head"><span class="small-head">The line-up</span><span class="counter" id="counter" aria-live="polite">0 / 2 ways found</span></div>
+      <div class="stage" id="stage" aria-label="Two positions in a row">
+        <div class="spot"><span class="spot-title">FIRST</span><span class="spot-num">1</span></div>
+        <div class="spot"><span class="spot-title">SECOND</span><span class="spot-num">2</span></div>
+        <button type="button" class="object bear" id="bear" aria-label="Bear. Tap to swap Bear and Bunny"><span class="face" aria-hidden="true">🐻</span><span class="name">Bear</span></button>
+        <button type="button" class="object bunny" id="bunny" aria-label="Bunny. Tap to swap Bear and Bunny"><span class="face" aria-hidden="true">🐰</span><span class="name">Bunny</span></button>
+      </div>
+      <div class="tap-hint">Tap either friend or the swap button to change their places.</div>
+      <div class="notice" id="notice" role="status" aria-live="polite">Here is one order. Tap <strong style="margin:0 .3em">Save this way</strong> to keep it!</div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="save">✓ Save this way</button>
+        <button type="button" class="btn btn-secondary" id="swap">↔ Swap places</button>
+      </div>
+      <div class="section-head"><h2>My two ways</h2><span class="section-caption">Find each order exactly once</span></div>
+      <div class="discoveries" id="discoveries">
+        <div class="discovery" id="way1"><span class="discovery-label">Way 1</span><span class="empty-icon">?  ?</span></div>
+        <div class="discovery" id="way2"><span class="discovery-label">Way 2</span><span class="empty-icon">?  ?</span></div>
+      </div>
+      <div class="proof" id="proof" role="status"><strong>2 different ways! ✨</strong><p>Same friends. Different order. Different way!</p></div>
+      <div class="bottom"><span class="takeaway">💡 A new order makes a new arrangement.</span><button type="button" class="reset" id="reset">↺ Start again</button></div>
+    </section>
+    <footer>CHUN ACADEMY · THINK · EXPLORE · DISCOVER</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const stage = document.getElementById('stage');
+      const notice = document.getElementById('notice');
+      const counter = document.getElementById('counter');
+      const proof = document.getElementById('proof');
+      const saveButton = document.getElementById('save');
+      const saved = new Set();
+      let swapped = false;
+      function setNotice(message, kind = '') {
+        notice.textContent = message;
+        notice.className = 'notice' + (kind ? ' ' + kind : '');
+      }
+      function swap() {
+        if (saved.size === 2) return;
+        swapped = !swapped;
+        stage.classList.toggle('swapped', swapped);
+        setNotice('New order! Is this different from the one you saved?');
+      }
+      function miniItem(emoji, label) {
+        const span = document.createElement('span');
+        span.className = 'mini-card';
+        span.textContent = emoji;
+        span.setAttribute('aria-label', label);
+        return span;
+      }
+      function addWay(index, arrangement) {
+        const box = document.getElementById('way' + index);
+        box.classList.add('filled');
+        box.replaceChildren();
+        const label = document.createElement('span');
+        label.className = 'discovery-label';
+        label.textContent = 'Way ' + index;
+        const row = document.createElement('div');
+        row.className = 'mini-row';
+        const people = arrangement === 'bear-bunny'
+          ? [['🐻', 'Bear'], ['🐰', 'Bunny']]
+          : [['🐰', 'Bunny'], ['🐻', 'Bear']];
+        for (const [emoji, name] of people) row.appendChild(miniItem(emoji, name));
+        box.append(label, row);
+      }
+      function save() {
+        const arrangement = swapped ? 'bunny-bear' : 'bear-bunny';
+        if (saved.has(arrangement)) {
+          setNotice('You already found this way. Try swapping their places!', 'caution');
+          return;
+        }
+        saved.add(arrangement);
+        addWay(saved.size, arrangement);
+        counter.textContent = saved.size + ' / 2 ways found';
+        if (saved.size === 2) {
+          setNotice('Amazing! You found BOTH possible orders!', 'positive');
+          proof.classList.add('show');
+          saveButton.disabled = true;
+          saveButton.style.opacity = '.55';
+          saveButton.textContent = '✓ Both ways found';
+          document.getElementById('swap').disabled = true;
+          document.getElementById('swap').style.opacity = '.55';
+        } else {
+          setNotice('Way 1 saved! Swap Bear and Bunny. Can you find one more way?', 'positive');
+        }
+      }
+      function reset() {
+        saved.clear();
+        swapped = false;
+        stage.classList.remove('swapped');
+        counter.textContent = '0 / 2 ways found';
+        proof.classList.remove('show');
+        saveButton.disabled = false;
+        saveButton.style.opacity = '';
+        saveButton.textContent = '✓ Save this way';
+        document.getElementById('swap').disabled = false;
+        document.getElementById('swap').style.opacity = '';
+        for (let i = 1; i <= 2; i++) {
+          const box = document.getElementById('way' + i);
+          box.classList.remove('filled');
+          box.innerHTML = '<span class="discovery-label">Way ' + i + '</span><span class="empty-icon">?  ?</span>';
+        }
+        setNotice('Here is one order. Tap Save this way to keep it!');
+      }
+      document.getElementById('bear').addEventListener('click', swap);
+      document.getElementById('bunny').addEventListener('click', swap);
+      document.getElementById('swap').addEventListener('click', swap);
+      saveButton.addEventListener('click', save);
+      document.getElementById('reset').addEventListener('click', reset);
+    })();
+  </script>
+</body>
+</html>
